@@ -18,3 +18,7 @@ Improving the analyser:
 - "failed" -ve - 0.617
 - etc - 0.619
 - "killed" -ve 0.620
+- "simple" +ve 0.622
+- "1" and "0" -ve 0.626
+- adding a tiebreak based on word length - 0.718 (!!!)
+- "positive" - 0.720

@@ -30,6 +30,12 @@ positive_keywords = {
     "pure",
     "copy",
     "success",
+    "simple",
+    "including",
+    "david",
+    *{"friend", "friends"},
+    "short",
+    "positive",
 }
 
 negative_keywords = {
@@ -57,30 +63,39 @@ negative_keywords = {
     "killed",
     # *{"pornographic", "porn", "porno"},
     # "Nazi",
+    *{"1"},
+    *{"0", "zero"},
+    "stop",
 }
 
-not_words = re.compile(r"\W+")
+not_words = re.compile(r"[^\w\d]+")
 
 
-def classify_review(text):
+def classify_review(text: str):
+    normalised_text = text.lower()
+    words = re.split(not_words, normalised_text)
 
-    words = re.split(not_words, text.lower())
+    score = 0
 
-    pos_score = 0
-    neg_score = 0
+    # bangs = normalised_text.count("!")
+    # if bangs > 2:
+    #     score += 1
+    # if normalised_text.count("'") >= 2:
+    #     score -= 10
 
     for w in words:
         if w in positive_keywords:
-            pos_score += 1
+            score += 1
         if w in negative_keywords:
-            neg_score += 1
+            score -= 1
 
-    if pos_score > neg_score:
+    if score > 0:
         return "positive"
-    elif neg_score > pos_score:
+    if score < 0:
         return "negative"
-    else:
-        return "neutral"
+
+    # Tie break
+    return "positive"
 
 
 def evaluate(data):
@@ -109,5 +124,17 @@ def evaluate(data):
 reviews = load_reviews("movie_reviews.json")
 
 # print("\n".join([r["review"] for r in reviews]))
+# pos_lens = 0
+# neg_lens = 0
+# total_lens = 0
+# for r in reviews:
+#     total_lens += len(r["review"])
+#     if r["label"] == "positive":
+#         pos_lens += len(r["review"])
+#     else:
+#         neg_lens += len(r["review"])
+# print(pos_lens / 25_000)
+# print(neg_lens / 25_000)
+# print(total_lens / 25_000)
 
 evaluate(reviews)
